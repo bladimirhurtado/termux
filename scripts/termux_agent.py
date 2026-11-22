@@ -44,8 +44,25 @@ def git(*args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
 
 
 def sync_from_github() -> None:
+    # Never discard local work. Fetch first, then fast-forward or rebase only
+    # the agent's local result commits when branches have diverged.
+    dirty = git("status", "--porcelain", "--untracked-files=no").stdout.strip()
+    if dirty:
+        raise RuntimeError("Hay cambios rastreados sin commit; sincronización detenida por seguridad")
     git("fetch", "origin", BRANCH)
-    git("pull", "--ff-only", "origin", BRANCH)
+    counts = git("rev-list", "--left-right", "--count", f"HEAD...origin/{BRANCH}").stdout.split()
+    ahead, behind = (int(counts[0]), int(counts[1]))
+    if behind == 0:
+        return
+    if ahead == 0:
+        git("merge", "--ff-only", f"origin/{BRANCH}")
+        return
+    try:
+        git("rebase", f"origin/{BRANCH}")
+    except subprocess.CalledProcessError as exc:
+        # Keep all commits: abort only the in-progress rebase, never reset.
+        git("rebase", "--abort", check=False)
+        raise RuntimeError("Ramas divergentes; rebase abortado sin descartar commits") from exc
 
 
 def publish_changes(message: str) -> None:
