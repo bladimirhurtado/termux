@@ -12,7 +12,7 @@ PATTERNS = {
     "landscape": re.compile(r"landscape|terrain|heightmap", re.I),
     "vegetation": re.compile(r"redwood|redwoods|tree|forest|vegetation|fern|grass|bush|shrub", re.I),
     "level_or_map": re.compile(r"theisland|island.*(persistent|level)|persistentlevel|sublevel|\.umap$", re.I),
-    "mesh": re.compile(r"staticmesh|\.uasset$", re.I),
+    "mesh": re.compile(r"staticmesh|static_mesh|\\bsm_", re.I),
 }
 
 def sha256(path):
