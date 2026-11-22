@@ -1,0 +1,6 @@
+{
+  "id": "ark-redwood-local-asset-audit-001",
+  "task": "ark_redwood_local_asset_audit",
+  "created_at": "2026-11-22T03:15:00Z",
+  "description": "Auditar solo assets .uasset/.umap ya extraidos dentro de ~/ark/ARK_MAP_LAB y candidatos del inventario existente. No extraer PAK ni modificar archivos originales."
+}
