@@ -1,6 +1,6 @@
 # ARK — Estado maestro en el repositorio Termux
 
-Última consolidación: 2026-11-20
+Última consolidación: 2026-11-22
 Repositorio operativo: `bladimirhurtado/termux`, rama `main`.
 
 ## Regla de continuidad
@@ -30,16 +30,19 @@ Intervenciones previstas:
 ## Herramientas existentes y portadas aquí
 - `scripts/ark_redwood_instance_decoder.py`: inspector de solo lectura basado en `uasset_read`; procedente del trabajo previo, no es una herramienta nueva duplicada.
 - `tests/ark_redwood_preflight.py`: comprueba los insumos locales y el parser.
-- `scripts/termux_agent.py`: agente local con tareas permitidas explícitamente.
+- `scripts/termux_agent.py`: agente local con tareas permitidas explícitamente; sincronización mejorada para resolver divergencia mediante rebase seguro sin descartar commits.
+- `scripts/ark_redwood_local_asset_audit.py`: auditoría de solo lectura de los assets ya extraídos, filtrando candidatos reales sin clasificar todo `.uasset` como malla.
 - `scripts/start_termux_agent.sh`: lanzador del agente.
 - Guía del puente: [TERMUX_AGENT.md](../TERMUX_AGENT.md).
 
 ## Estado honesto
-**Hecho en GitHub:** especificación Redwood V1, decoder portado, preflight, agente local con tareas permitidas, pruebas de seguridad y workflow CI. Se han puesto en cola dos tareas: preflight y primer pase de inventario/spawner.
+**Hecho en GitHub:** especificación Redwood V1, decoder portado, preflight, agente local con tareas permitidas, pruebas de seguridad y workflow CI. También se publicó `ark_redwood_local_asset_audit-001`, con su script y autorización explícita. El filtro de candidatos fue corregido para evitar un falso positivo masivo.
+
+**Puente:** se confirmó que la rama remota contiene la nueva tarea. La última sincronización local conocida estaba divergente (2 commits locales y 3 remotos); desde entonces se añadieron más commits remotos. El agente antiguo usa `pull --ff-only`, por lo que no puede superar esa divergencia. Se actualizó en GitHub para hacer fetch y rebase seguro, pero el teléfono debe recibir esa versión una vez mediante sincronización manual.
 
 **Hecho en el teléfono:** inventario y extracción anteriores ya existen según la evidencia que el usuario compartió en sesiones previas. La tarea preflight está en cola, pero aún no hay resultado devuelto por el agente.
 
-**Pendiente:** activar el agente local una vez; recibir automáticamente los resultados de ambas tareas; revisar candidatos y diagnóstico del parser; localizar paquetes de foliage/instancias y leer transforms; solo después diseñar una primera modificación sobre copia.
+**Pendiente:** reconciliar una vez la rama local divergente con `git pull --rebase origin main`; el rebase conserva los dos commits locales de resultados. Después el agente actualizado podrá recoger la auditoría pendiente y publicar el JSON. No se ha confirmado aún ejecución de la auditoría en el teléfono. Luego se localizarán paquetes de foliage/instancias y transforms; solo después se diseñará una primera modificación sobre copia.
 
 ## Restricciones
 - No modificar PAK, UASSET, UEXP, UMAP ni UBULK originales.
@@ -49,4 +52,4 @@ Intervenciones previstas:
 - No repetir extracción ni inventario salvo que aparezca una razón técnica demostrable.
 
 ## Siguiente paso único
-Completar la activación del agente y recibir los resultados automáticos de `ark-redwood-preflight-001` y `ark-redwood-first-pass-002`. Después, continuar con el análisis de los candidatos y de los paquetes ya extraídos.
+Sincronizar la rama local una vez con `git pull --rebase origin main` (sin reset ni borrado). El agente actualizado resolverá la cola y publicará `results/ark-redwood-local-asset-audit-001.json`. A partir de ese informe, seleccionar paquetes reales para ejecutar `ark_redwood_instance_decoder.py` sobre copias y preparar el primer cambio de vegetación.
