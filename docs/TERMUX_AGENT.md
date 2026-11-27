@@ -34,6 +34,7 @@ No ejecutes esto a ciegas si el agente ya está activo: el lanzador comprueba el
 - `ark_redwood_first_pass`
 - `ark_redwood_local_asset_audit`
 - `ecc_repo_quality_audit`
+- `cli_bridge_discovery` (solo lectura; `scripts/cli_bridge_discovery.py`)
 
 La lista real y sus rutas están en `scripts/termux_agent.py`; verificarla antes de ampliar.
 
