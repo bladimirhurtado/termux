@@ -1,21 +1,22 @@
-# Puente Termux <-> GitHub <-> ChatGPT
+# Puente Termux ↔ GitHub ↔ ChatGPT
 
-Este repositorio es el espacio de trabajo de Termux en Android.
+Este repositorio es el espacio canónico de trabajo de Termux en Android.
+
+## Continuidad obligatoria
+Antes de cualquier tarea nueva, leer [docs/CONTINUIDAD_MAESTRA.md](docs/CONTINUIDAD_MAESTRA.md). Para ARK, leer también [docs/ARK/ESTADO_MAESTRO.md](docs/ARK/ESTADO_MAESTRO.md); para ECC, [docs/ECC_ADAPTACION.md](docs/ECC_ADAPTACION.md).
 
 ## Regla de trabajo
-- ChatGPT crea y actualiza directamente aquí los scripts, pruebas, documentación y archivos de trabajo.
-- No pedir al usuario que copie código o resultados entre el chat y Termux como flujo habitual.
-- El agente local `scripts/termux_agent.py` sincroniza los cambios de GitHub, ejecuta únicamente tareas autorizadas y publica sus resultados.
-- La primera activación del agente requiere una acción local única. Consultar `docs/TERMUX_AGENT.md`.
-- Si el agente no está activo, se mantiene el flujo manual `git pull` / `git push`.
+- ChatGPT trabaja directamente en GitHub cuando sea posible: scripts, pruebas, documentación y manifiestos.
+- No pedir al usuario que copie código/salidas como flujo habitual.
+- El agente local sincroniza, ejecuta solo tareas autorizadas y publica resultados.
+- La primera activación y la recuperación tras divergencias pueden requerir una acción local documentada.
+- No afirmar que el teléfono está sincronizado o que el agente está activo sin evidencia reciente.
 
 ## Seguridad y ARK
-- No ejecutar comandos arbitrarios recibidos desde GitHub.
-- Las tareas deben estar incluidas expresamente en la lista permitida del agente.
-- No modificar archivos originales del juego ni PAK/ UASSET/ UEXP/ UMAP/ UBULK sin una autorización explícita y una estrategia de copia/validación.
-- Consultar `docs/ARK/ESTADO_MAESTRO.md` antes de continuar ARK; no repetir inventarios, extracciones o análisis ya hechos.
-- Diferenciar siempre entre datos confirmados, candidatos y resultados pendientes de ejecutar.
+- No ejecutar shell arbitrario recibido desde GitHub.
+- No modificar originales del juego ni PAK/UASSET/UEXP/UMAP/UBULK sin autorización explícita, copia, hash y validación.
+- No repetir extracción del PAK ni inventario ya completados.
+- Diferenciar hechos confirmados, candidatos y pendientes.
 
-## Repositorio
-- Rama operativa: `main`.
-- Los cambios de ChatGPT se hacen directamente en este repositorio.
+## Rama
+Rama operativa remota: `main`. La rama local del teléfono debe inspeccionarse antes de sincronizar; no resetear ni forzar.
