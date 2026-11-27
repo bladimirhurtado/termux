@@ -81,3 +81,11 @@ Fuente: https://github.com/affaan-m/ECC
 4. Conseguir evidencia de ejecución CI; si Actions no se dispara, diagnosticar permisos/configuración sin afirmar que pasó.
 5. Resolver estado local divergente con inspección y copia de seguridad antes de cualquier integración; nunca usar reset/force.
 6. Continuar Redwood desde la auditoría de assets existentes y localizar paquetes de foliage/instancias; no editar originales.
+
+
+## Revisión de pendientes — 2026-11-27 (seguimiento)
+- Se volvió a leer este documento y se inspeccionaron en `main` el agente, la allowlist, la auditoría ECC, sus pruebas, el manifiesto y el workflow.
+- El manifiesto `jobs/pending/ecc_repo_quality_audit-001.json` sigue presente; `results/ecc_repo_quality_audit-001.json` todavía no existe. La auditoría en Termux no está demostrada.
+- El workflow contiene disparadores `push` y `pull_request` sobre `main`, y ejecuta compileall, unittest y la auditoría ECC. La consulta de estado de checks del commit conocido no devolvió estados; el endpoint disponible para runs solo devuelve ejecuciones asociadas a PR, por lo que no permite confirmar las ejecuciones por push.
+- No hay una acción GitHub disponible en la conexión actual para despachar manualmente un workflow ni para iniciar el agente Android. No se afirma que CI o el teléfono hayan ejecutado pruebas.
+- Próxima verificación local: inspeccionar primero `git status`, `git log --oneline --decorate -8` y `git rev-list --left-right --count HEAD...origin/main`; hacer copia de seguridad de commits/cambios locales antes de integrar. No usar reset, force ni rebase a ciegas.
