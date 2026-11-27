@@ -89,3 +89,13 @@ Fuente: https://github.com/affaan-m/ECC
 - El workflow contiene disparadores `push` y `pull_request` sobre `main`, y ejecuta compileall, unittest y la auditoría ECC. La consulta de estado de checks del commit conocido no devolvió estados; el endpoint disponible para runs solo devuelve ejecuciones asociadas a PR, por lo que no permite confirmar las ejecuciones por push.
 - No hay una acción GitHub disponible en la conexión actual para despachar manualmente un workflow ni para iniciar el agente Android. No se afirma que CI o el teléfono hayan ejecutado pruebas.
 - Próxima verificación local: inspeccionar primero `git status`, `git log --oneline --decorate -8` y `git rev-list --left-right --count HEAD...origin/main`; hacer copia de seguridad de commits/cambios locales antes de integrar. No usar reset, force ni rebase a ciegas.
+
+
+## CLI-Anything — evaluación de puente (2026-11-27)
+- Repositorio upstream identificado: https://github.com/HKUDS/CLI-Anything (licencia Apache-2.0 según metadata GitHub consultada).
+- Es un framework/catálogo de harnesses CLI por aplicación, con salida JSON y pruebas; no es un control remoto universal ni un daemon que por sí solo controle cualquier software.
+- Evaluación técnica y arquitectura segura guardadas en `docs/CLI_ANYTHING_BRIDGE.md`.
+- Decisión: no instalar CLI-Hub ni paquetes de harness todavía. Primero crear fase A de descubrimiento de solo lectura en el agente existente.
+- Límites: cada harness requiere backend real y dependencias propias; apps gráficas pesadas pueden no funcionar en Android/proot. UEAtelier está orientado a Unreal Editor en host compatible, no Android.
+- ARK Mobile PAK/UASSET/UEXP/UMAP son datos binarios propietarios; CLI-Anything no sustituye nuestros parsers existentes ni descifra/edita esos formatos automáticamente.
+- Siguiente paso: implementar adapter read-only, con herramientas y esquemas de argumentos allowlisted, shell=False, rutas limitadas, timeout, límite de salida y registro JSON. Después probar en Termux ARM64 antes de activar cualquier ejecución.
