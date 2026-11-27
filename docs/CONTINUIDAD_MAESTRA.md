@@ -98,4 +98,7 @@ Fuente: https://github.com/affaan-m/ECC
 - Decisión: no instalar CLI-Hub ni paquetes de harness todavía. Primero crear fase A de descubrimiento de solo lectura en el agente existente.
 - Límites: cada harness requiere backend real y dependencias propias; apps gráficas pesadas pueden no funcionar en Android/proot. UEAtelier está orientado a Unreal Editor en host compatible, no Android.
 - ARK Mobile PAK/UASSET/UEXP/UMAP son datos binarios propietarios; CLI-Anything no sustituye nuestros parsers existentes ni descifra/edita esos formatos automáticamente.
-- Siguiente paso: implementar adapter read-only, con herramientas y esquemas de argumentos allowlisted, shell=False, rutas limitadas, timeout, límite de salida y registro JSON. Después probar en Termux ARM64 antes de activar cualquier ejecución.
+- Fase A implementada en `scripts/cli_bridge_discovery.py`; tarea `cli_bridge_discovery` añadida a `ALLOWED_TASKS`; pruebas en `tests/test_cli_bridge_discovery.py` y allowlist test actualizado.
+- Manifiesto `jobs/pending/cli_bridge_discovery-001.json` publicado para que lo recoja el agente local.
+- La Fase A solo consulta `--help`/`--version` de ejecutables con nombres fijados en el código; no instala ni escribe en proyectos. Usa `shell=False`, timeout y salida truncada.
+- **Pendiente de prueba real:** aún no hay resultado JSON del teléfono ni confirmación de GitHub Actions. No avanzar a Fase B hasta revisar ambos.
