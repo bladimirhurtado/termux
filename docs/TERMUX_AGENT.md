@@ -1,48 +1,44 @@
 # Agente Termux ↔ GitHub
 
 ## Objetivo
-Permitir que ChatGPT publique tareas declarativas en este repositorio y que
-Termux las recoja, ejecute tareas locales autorizadas y devuelva resultados
-a GitHub. El usuario no tendrá que copiar códigos ni pegar salidas en el chat.
+Permitir que ChatGPT publique tareas declarativas en este repositorio y que Termux las recoja, ejecute tareas locales autorizadas y devuelva resultados a GitHub.
 
 ## Límite de activación
-GitHub no puede iniciar procesos dentro de un teléfono Android. El agente debe
-arrancarse localmente una primera vez y Android debe permitir que siga activo.
-El agente sincroniza automáticamente cada 90 segundos (mínimo 30).
+GitHub no puede iniciar procesos dentro de un teléfono Android. El agente debe arrancarse localmente y Android debe permitir que siga activo. El agente sincroniza automáticamente cada 90 segundos (mínimo 30).
 
-## Activación inicial
-Desde Termux, dentro de este repositorio, ejecutar una sola vez:
+## Activación
+Desde Termux, dentro de `~/termux`:
 
 ```bash
 bash scripts/start_termux_agent.sh
 ```
 
-Requisitos:
-- Python 3 disponible.
-- El repositorio debe tener un remoto `origin` funcional.
-- Git debe poder hacer `pull` y `push` sin pedir interacción.
-- Para persistencia tras reinicios, se puede integrar Termux:Boot en una fase
-  posterior; no se presupone que esté instalado.
+No ejecutes esto a ciegas si el agente ya está activo: el lanzador comprueba el PID. Requiere Python, Git, remoto `origin` funcional y credenciales Git locales no interactivas.
 
 ## Flujo
-1. ChatGPT crea una tarea JSON en `jobs/pending/`.
-2. El agente hace fetch/pull y valida el tipo de tarea.
-3. Ejecuta exclusivamente una función incluida en `ALLOWED_TASKS`.
-4. Guarda el informe en `results/`, mueve la tarea a `jobs/completed/`,
-   crea un commit y hace push.
-5. ChatGPT lee el informe desde GitHub.
+1. ChatGPT crea un manifiesto JSON en `jobs/pending/`.
+2. El agente sincroniza con GitHub y acepta solo nombres incluidos en `ALLOWED_TASKS`.
+3. Ejecuta el script versionado correspondiente; nunca interpreta shell remoto.
+4. Guarda JSON en `results/`, mueve el manifiesto a `jobs/completed/`, crea commit y publica.
+5. ChatGPT lee el resultado desde GitHub.
 
-## Seguridad
-- No se ejecutan comandos shell enviados desde GitHub.
-- No se aceptan rutas o programas arbitrarios en el manifiesto.
-- No se guardan tokens ni contraseñas en el repositorio.
-- Se usan las credenciales Git configuradas localmente en Termux.
-- El agente solo publica los directorios `jobs` y `results`.
-- Los scripts de análisis ARK deben comenzar en modo de solo lectura.
-- Ninguna tarea puede modificar PAK, UASSET, UEXP, UMAP ni archivos originales
-  sin una fase de revisión y autorización explícita.
+## Seguridad y preservación
+- No ejecutar comandos arbitrarios recibidos desde GitHub.
+- No borrar ni resetear commits locales.
+- Si hay divergencia, inspeccionar primero; el rebase seguro del agente aborta sin descartar commits si hay conflicto.
+- El agente publica únicamente `jobs` y `results`.
+- No modificar originales ARK (PAK/UASSET/UEXP/UMAP/UBULK) sin copia, hashes, revisión y autorización explícita.
 
-## Estado actual
-Primera tarea permitida: `ark_redwood_preflight`.
-La lista de tareas se amplía deliberadamente y de forma explícita; no existe
-ejecución remota de shell.
+## Tareas permitidas conocidas
+- `ark_redwood_preflight`
+- `ark_redwood_first_pass`
+- `ark_redwood_local_asset_audit`
+- `ecc_repo_quality_audit`
+
+La lista real y sus rutas están en `scripts/termux_agent.py`; verificarla antes de ampliar.
+
+## Estado al 2026-11-27
+La tarea `ecc_repo_quality_audit-001` está publicada en `jobs/pending/`. No hay resultado JSON confirmado en `results/` en esta revisión. La consulta de estado del último commit devolvió cero checks y no mostró workflow runs; por tanto CI y ejecución en el teléfono siguen pendientes. Consultar [CONTINUIDAD_MAESTRA.md](CONTINUIDAD_MAESTRA.md) y [ECC_ADAPTACION.md](ECC_ADAPTACION.md).
+
+## Persistencia tras reinicios
+Termux:Boot no está confirmado como instalado. No asumir arranque automático tras reiniciar Android.
