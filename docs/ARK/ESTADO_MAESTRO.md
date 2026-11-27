@@ -53,3 +53,12 @@ Intervenciones previstas:
 
 ## Siguiente paso único
 Sincronizar la rama local una vez con `git pull --rebase origin main` (sin reset ni borrado). El agente actualizado resolverá la cola y publicará `results/ark-redwood-local-asset-audit-001.json`. A partir de ese informe, seleccionar paquetes reales para ejecutar `ark_redwood_instance_decoder.py` sobre copias y preparar el primer cambio de vegetación.
+
+
+## Actualización de continuidad — 2026-11-27
+- Leer también `../CONTINUIDAD_MAESTRA.md` antes de continuar en un chat nuevo.
+- Se añadió adaptación selectiva de ECC: `AGENTS.md`, `docs/ECC_ADAPTACION.md`, `scripts/ecc_quality_check.py`, `tests/test_ecc_quality.py`; tarea `ecc_repo_quality_audit-001` en cola.
+- La lista permitida del agente incluye ahora `ecc_repo_quality_audit`.
+- Se actualizó el workflow de GitHub Actions para compilar scripts/tests, ejecutar unittest y la auditoría ECC.
+- No hay resultado de la tarea en `results/` ni checks CI visibles en la consulta del 27-11-2026. No marcar como probado.
+- La revisión del teléfono, la divergencia local y la ejecución real del agente siguen pendientes de evidencia reciente.
