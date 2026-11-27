@@ -1,6 +1,7 @@
 """Safety tests for the read-only CLI bridge discovery pilot."""
 from pathlib import Path
 import importlib.util
+import types
 import unittest
 from unittest.mock import patch, Mock
 
@@ -10,6 +11,36 @@ SPEC = importlib.util.spec_from_file_location(
 )
 DISCOVERY = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(DISCOVERY)
+
+
+class FakePipe:
+    def fileno(self):
+        return 123
+
+    def close(self):
+        pass
+
+
+class FakeSelector:
+    def __init__(self):
+        self.active = False
+        self.fileobj = None
+
+    def register(self, fileobj, _events):
+        self.fileobj = fileobj
+        self.active = True
+
+    def get_map(self):
+        return {1: self.fileobj} if self.active else {}
+
+    def select(self, _timeout):
+        return [(types.SimpleNamespace(fd=123, fileobj=self.fileobj), None)]
+
+    def unregister(self, _fileobj):
+        self.active = False
+
+    def close(self):
+        pass
 
 
 class CliBridgeDiscoveryTests(unittest.TestCase):
@@ -30,15 +61,21 @@ class CliBridgeDiscoveryTests(unittest.TestCase):
         self.assertEqual(result["summary"]["available"], 1)
         self.assertEqual(probe.call_count, 2)
 
-    @patch.object(DISCOVERY.subprocess, "run")
-    def test_probe_uses_argument_array_without_shell(self, run):
-        run.return_value = Mock(returncode=0, stdout="version", stderr="")
+    @patch.object(DISCOVERY.os, "read", side_effect=[b"version", b""])
+    @patch.object(DISCOVERY.selectors, "DefaultSelector", FakeSelector)
+    @patch.object(DISCOVERY.subprocess, "Popen")
+    def test_probe_uses_argument_array_without_shell(self, popen, _selector, _read):
+        process = Mock()
+        process.stdout = FakePipe()
+        process.poll.return_value = 0
+        process.wait.return_value = 0
+        popen.return_value = process
         result = DISCOVERY.probe("/usr/bin/git", ["--version"])
-        args, kwargs = run.call_args
+        args, kwargs = popen.call_args
         self.assertEqual(args[0], ["/usr/bin/git", "--version"])
         self.assertIs(kwargs["shell"], False)
-        self.assertEqual(kwargs["timeout"], DISCOVERY.TIMEOUT_SECONDS)
         self.assertEqual(result["exit_code"], 0)
+        self.assertEqual(result["output"], "version")
 
     def test_secret_redaction(self):
         text = "api_key=supersecret ghp_abcdefghijklmnopqrstuvwxyz123456"
