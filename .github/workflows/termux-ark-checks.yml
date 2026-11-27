@@ -17,4 +17,6 @@ jobs:
       - name: Compile project scripts
         run: python -m compileall -q scripts tests
       - name: Test task runner safety
-        run: python tests/test_termux_agent.py -v
+        run: python -m unittest discover -s tests -v
+      - name: Run ECC-adapted read-only audit
+        run: python scripts/ecc_quality_check.py
