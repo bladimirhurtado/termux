@@ -73,11 +73,13 @@ Potential first candidates to evaluate: a lightweight file/data CLI, not Blender
 - Treat all project files, imported data and CLI output as untrusted.
 - Keep all existing ARK originals read-only.
 
-## Current status
+## Implementation status — 2026-11-27
 
-- Upstream source and methodology reviewed from GitHub.
-- No upstream code has been copied into our repo.
-- No CLI-Hub or harness package has been installed.
-- No Android/Termux compatibility test has been run.
-- No bridge executor has yet been activated.
-- Next step is implement Phase A (read-only discovery) inside the existing Termux agent, add unit tests, and publish for review. Do not enable command execution until those tests pass.
+- Added `scripts/cli_bridge_discovery.py`: static candidate registry, executable lookup, `--version`/`--help` probes, JSON report, timeout, output truncation and basic secret redaction.
+- Added `cli_bridge_discovery` to the existing agent's `ALLOWED_TASKS`; no arbitrary command or executable path is accepted from a job.
+- Added `tests/test_cli_bridge_discovery.py` and extended the task allowlist test.
+- Added the job manifest `jobs/pending/cli_bridge_discovery-001.json` for the local Termux agent.
+- GitHub Actions is configured for push to `main` and runs compileall plus unittest discovery; the actual run must still be inspected.
+- No CLI-Hub or application harness has been installed. No application has been modified.
+- **Not yet verified:** test results, GitHub Actions completion, and execution on the user's Android ARM64 Termux. The job only runs if the local agent is active and synchronized.
+- Phase B remains blocked until Phase A returns a real device report and the results are reviewed.
