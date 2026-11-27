@@ -40,3 +40,13 @@ python scripts/ecc_quality_check.py
 ```
 
 La auditoría remota puede ejecutarse desde el agente Termux mediante la tarea `ecc_repo_quality_audit`. La publicación de este archivo en GitHub no demuestra que el teléfono ya lo haya sincronizado ni ejecutado.
+
+
+## Revisión de la fuente upstream (2026-11-27)
+La revisión web más reciente describe ECC como un sistema de optimización de harness, no como un paquete plano de prompts. El repositorio upstream declara soporte para Claude Code, Codex, OpenCode, Cursor y otros entornos; su manifiesto `agent.yaml` muestra versión `2.2.3`. Las superficies de instalación y hooks dependen del harness: no deben suponerse intercambiables. Referencias: https://github.com/affaan-m/ECC y https://github.com/affaan-m/ECC/blob/main/agent.yaml.
+
+La documentación actual upstream recomienda elegir una sola vía de instalación por harness para evitar duplicar skills, comandos, hooks y configuración. Codex dispone de un plugin nativo; el flujo antiguo de sincronización manual está marcado como opción heredada. Esto refuerza la decisión de no copiar archivos manualmente a ciegas en este agente Python.
+
+La adaptación de este repositorio sigue siendo deliberadamente independiente del harness. No se ha instalado ECC 2.2.3, no se ha ejecutado su instalador y no se ha validado ningún plugin nativo en el dispositivo. La siguiente evaluación deberá revisar los requisitos de Node/CLI y seleccionar solo componentes realmente ejecutables en Termux/Debian ARM64.
+
+No reutilizar los conteos antiguos de skills/agentes/comandos como si fueran actuales: el catálogo y los nombres cambian entre versiones.
