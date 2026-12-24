@@ -102,3 +102,14 @@ Fuente: https://github.com/affaan-m/ECC
 - Manifiesto `jobs/pending/cli_bridge_discovery-001.json` publicado para que lo recoja el agente local.
 - La Fase A solo consulta `--help`/`--version` de ejecutables con nombres fijados en el código; no instala ni escribe en proyectos. Usa `shell=False`, timeout y salida truncada.
 - **Pendiente de prueba real:** aún no hay resultado JSON del teléfono ni confirmación de GitHub Actions. No avanzar a Fase B hasta revisar ambos.
+
+
+## Coordinación Claude + ChatGPT — 2026-12-24
+- Se creó `docs/COORDINACION_MULTIAGENTE.md` como protocolo común de consulta, registro, resolución de conflictos y seguridad.
+- Se creó `docs/INVENTARIO_HERRAMIENTAS.md` como inventario único, separando herramientas confirmadas de las reportadas y pendientes de verificar.
+- `AGENTS.md` y `CHATGPT-TERMUX.md` ahora exigen consultar esos dos documentos antes de trabajar.
+- El repositorio remoto `bladimirhurtado/termux` fue consultado mediante la conexión GitHub: rama por defecto `main`; permisos de lectura y escritura disponibles para esta conexión.
+- El agente `scripts/termux_agent.py` existe en GitHub y usa una allowlist de tareas. Esto no demuestra que esté activo en Android.
+- En `jobs/pending/` hay seis manifiestos visibles en esta revisión. No se añadieron tareas nuevas para evitar duplicar o interferir con trabajos pendientes.
+- Shodan y la herramienta pronunciada «Altermu» quedan como reportados/no identificados; PhoneInfoga queda pendiente de completar su instalación y prueba. Ver el inventario para el detalle.
+- **Estado:** documentos publicados; coordinación real entre ambos asistentes y sincronización del teléfono aún pendientes de prueba. Cada asistente debe disponer de acceso al repositorio y consultar/actualizar estos archivos.
