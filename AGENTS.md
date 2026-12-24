@@ -26,5 +26,11 @@ Este archivo adapta prácticas compatibles de Everything Claude Code (ECC) al fl
 - Las skills, agentes y hooks de ECC solo se adaptarán cuando exista un consumidor compatible y una prueba concreta.
 - Preferir herramientas pequeñas, sin dependencias nuevas y con modo de solo lectura.
 
+## Coordinación entre asistentes
+- Antes de trabajar, leer `docs/COORDINACION_MULTIAGENTE.md` y `docs/INVENTARIO_HERRAMIENTAS.md`.
+- Claude y ChatGPT comparten el estado documentado en GitHub; no asumir que comparten memorias privadas, sesiones, credenciales o acceso al teléfono.
+- Registrar cada instalación, cambio y prueba con fecha, entorno y evidencia. Distinguir confirmado de reportado.
+- No duplicar herramientas ni sobrescribir cambios de otro asistente sin revisar la versión más reciente.
+
 ## Estilo de entrega
 Indicar qué cambió, qué pruebas pasaron, qué no pudo ejecutarse en el teléfono y cuál es el siguiente paso único. No repetir inventarios ni análisis ya realizados.
