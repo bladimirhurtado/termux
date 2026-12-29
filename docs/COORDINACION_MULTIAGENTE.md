@@ -3,6 +3,7 @@
 Estado: protocolo inicial publicado; sincronización entre asistentes todavía no verificada.
 Repositorio canónico: https://github.com/bladimirhurtado/termux
 Rama remota de referencia: `main`
+Documento del plugin: [LUNMILA_MOBILE_LAB_PLUGIN.md](LUNMILA_MOBILE_LAB_PLUGIN.md)
 
 ## Objetivo
 
@@ -13,8 +14,9 @@ Evitar que el usuario tenga que actuar como mensajero. Claude y ChatGPT deben co
 1. Leer este documento.
 2. Leer [CONTINUIDAD_MAESTRA.md](CONTINUIDAD_MAESTRA.md).
 3. Leer [INVENTARIO_HERRAMIENTAS.md](INVENTARIO_HERRAMIENTAS.md) antes de instalar o configurar herramientas.
-4. Consultar los archivos del proyecto relacionados con la tarea.
-5. Revisar commits recientes y cambios existentes antes de editar.
+4. Leer [LUNMILA_MOBILE_LAB_PLUGIN.md](LUNMILA_MOBILE_LAB_PLUGIN.md) para el flujo del plugin.
+5. Consultar los archivos del proyecto relacionados con la tarea.
+6. Revisar commits recientes y cambios existentes antes de editar.
 
 ## Reglas para los dos asistentes
 
